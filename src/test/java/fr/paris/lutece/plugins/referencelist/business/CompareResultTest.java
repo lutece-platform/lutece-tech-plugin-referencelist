@@ -33,6 +33,10 @@
  */
 package fr.paris.lutece.plugins.referencelist.business;
 
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
 import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
@@ -63,6 +67,32 @@ public class CompareResultTest extends LuteceTestCase
         assertTrue( strText.startsWith( "1 " ), strText );
         assertTrue( strText.contains( " 2 " ), strText );
         assertFalse( strText.contains( "<" ), strText );
+    }
+
+    /**
+     * The result is kept in the session: another instance must be able to read it.
+     *
+     * @throws Exception
+     *             if the result can not be written or read
+     */
+    @Test
+    void testSerialization( ) throws Exception
+    {
+        ReferenceItem item = new ReferenceItem( );
+        item.setCode( "code" );
+        CompareResult result = new CompareResult( List.of( item ), Collections.emptyList( ), Collections.emptyList( ) );
+        ByteArrayOutputStream out = new ByteArrayOutputStream( );
+        try ( ObjectOutputStream oos = new ObjectOutputStream( out ) )
+        {
+            oos.writeObject( result );
+        }
+        try ( ObjectInputStream ois = new ObjectInputStream( new ByteArrayInputStream( out.toByteArray( ) ) ) )
+        {
+            CompareResult copy = (CompareResult) ois.readObject( );
+            assertEquals( 1, copy.getInsertListCandidateReferenceItems( ).size( ) );
+            assertEquals( "code", copy.getInsertListCandidateReferenceItems( ).get( 0 ).getCode( ) );
+            assertEquals( result.createText( Locale.ENGLISH ), copy.createText( Locale.ENGLISH ) );
+        }
     }
 
     /**

@@ -33,6 +33,7 @@
  */
 package fr.paris.lutece.plugins.referencelist.business;
 
+import java.io.Serializable;
 import java.util.List;
 import java.util.Locale;
 
@@ -41,9 +42,12 @@ import fr.paris.lutece.portal.service.message.MessageHtml;
 
 /**
  * This class provides instances management methods (create, find, ...) for Result of ReferenceItemPrepareImport
+ * It is kept in the back office session between the comparison and its confirmation: it must be serializable to be shared between instances.
  */
-public class CompareResult
+public class CompareResult implements Serializable
 {
+    private static final long serialVersionUID = 1L;
+
     private static final String INFO_REFERENCEITEM_DUPLICATE_IN_TABLE = "referencelist.info.referenceitem.import.duplicateintable";
     private static final String INFO_REFERENCEITEM_TO_UPDATE = "referencelist.info.referenceitem.import.updated";
     private static final String INFO_REFERENCEITEM_TO_INSERT = "referencelist.info.referenceitem.import.toinsert";
