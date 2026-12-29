@@ -35,6 +35,7 @@ package fr.paris.lutece.plugins.referencelist.service;
 
 
 import fr.paris.lutece.plugins.referencelist.business.ReferenceItem;
+import fr.paris.lutece.portal.service.event.AsyncEvents;
 import fr.paris.lutece.portal.service.event.EventAction;
 import fr.paris.lutece.portal.service.event.Type.TypeQualifier;
 import jakarta.enterprise.context.ApplicationScoped;
@@ -64,7 +65,7 @@ public class ReferenceItemListenerService
     {
     	ReferenceItemEvent refItemEvent = new ReferenceItemEvent( item );
     	
-    	_referenceItemEvent.select( ReferenceItemEvent.class, new TypeQualifier( EventAction.CREATE ) ).fireAsync( refItemEvent );
+    	AsyncEvents.fire( _referenceItemEvent.select( ReferenceItemEvent.class, new TypeQualifier( EventAction.CREATE ) ), refItemEvent );
     }
 
     /**
@@ -76,7 +77,7 @@ public class ReferenceItemListenerService
     {
     	ReferenceItemEvent refItemEvent = new ReferenceItemEvent( item );
     	
-    	_referenceItemEvent.select( ReferenceItemEvent.class, new TypeQualifier( EventAction.REMOVE ) ).fireAsync( refItemEvent );
+    	AsyncEvents.fire( _referenceItemEvent.select( ReferenceItemEvent.class, new TypeQualifier( EventAction.REMOVE ) ), refItemEvent );
     }
 
     /**
@@ -88,6 +89,6 @@ public class ReferenceItemListenerService
     {
     	ReferenceItemEvent refItemEvent = new ReferenceItemEvent( item );
     	
-    	_referenceItemEvent.select( ReferenceItemEvent.class, new TypeQualifier( EventAction.UPDATE ) ).fireAsync( refItemEvent );
+    	AsyncEvents.fire( _referenceItemEvent.select( ReferenceItemEvent.class, new TypeQualifier( EventAction.UPDATE ) ), refItemEvent );
     }
 }
