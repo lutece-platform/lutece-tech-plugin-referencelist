@@ -33,6 +33,8 @@
  */
 package fr.paris.lutece.plugins.referencelist.web;
 
+import java.util.Map;
+import fr.paris.lutece.portal.service.security.AccessLoggerConstants;
 import java.util.List;
 
 import fr.paris.lutece.plugins.referencelist.business.Reference;
@@ -145,6 +147,7 @@ public class ReferenceJspBean extends AbstractReferenceListManageJspBean
 
         // Create Reference.
         ReferenceHome.create( reference );
+        logAdminAction( AccessLoggerConstants.EVENT_TYPE_CREATE, "referencelist.createReference", Map.of( "id_reference", reference.getId( ) ) );
 
         // redirect to manage & add import result for users
         addInfo( I18nService.getLocalizedString( INFO_REFERENCE_CREATED, getLocale( ) ) );
@@ -180,6 +183,7 @@ public class ReferenceJspBean extends AbstractReferenceListManageJspBean
     {
         int nId = Integer.parseInt( request.getParameter( PARAMETER_ID_REFERENCE ) );
         ReferenceHome.remove( nId );
+        logAdminAction( AccessLoggerConstants.EVENT_TYPE_DELETE, "referencelist.removeReference", Map.of( "id_reference", nId ) );
         addInfo( INFO_REFERENCE_REMOVED, getLocale( ) );
         return redirectView( request, VIEW_MANAGE_REFERENCES );
     }
@@ -220,6 +224,7 @@ public class ReferenceJspBean extends AbstractReferenceListManageJspBean
             return redirect( request, VIEW_MODIFY_REFERENCE, PARAMETER_ID_REFERENCE, reference.getId( ) );
         }
         ReferenceHome.update( reference );
+        logAdminAction( AccessLoggerConstants.EVENT_TYPE_MODIFY, "referencelist.modifyReference", Map.of( "id_reference", reference.getId( ) ) );
         addInfo( INFO_REFERENCE_UPDATED, getLocale( ) );
         return redirectView( request, VIEW_MANAGE_REFERENCES );
     }

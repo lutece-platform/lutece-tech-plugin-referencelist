@@ -33,6 +33,8 @@
  */
 package fr.paris.lutece.plugins.referencelist.web;
 
+import java.util.Map;
+import fr.paris.lutece.portal.service.security.AccessLoggerConstants;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
@@ -284,6 +286,8 @@ public class ReferenceItemJspBean extends AbstractReferenceListManageJspBean
         else
         {
             // import success
+            logAdminAction( AccessLoggerConstants.EVENT_TYPE_ACTION, "referencelist.importReferenceItems", Map.of( "id_reference", _idReference, "created",
+                    _compareResult.getInsertListCandidateReferenceItems( ).size( ), "modified", _compareResult.getUpdateListCandidateReferenceItems( ).size( ) ) );
             addInfo( INFO_REFERENCEITEM_IMPORTED, getLocale( ) );
             return redirect( request, VIEW_MANAGE_REFERENCEITEMS, PARAMETER_ID_REFERENCE, _idReference );
         }
@@ -328,6 +332,7 @@ public class ReferenceItemJspBean extends AbstractReferenceListManageJspBean
         }
 
         ReferenceItemHome.create( _referenceitem );
+        logAdminAction( AccessLoggerConstants.EVENT_TYPE_CREATE, "referencelist.createReferenceItem", Map.of( "id_reference", _idReference, "id_item", _referenceitem.getId( ) ) );
         addInfo( INFO_REFERENCEITEM_CREATED, getLocale( ) );
 
         return redirect( request, VIEW_MANAGE_REFERENCEITEMS, PARAMETER_ID_REFERENCE, _idReference );
@@ -366,6 +371,7 @@ public class ReferenceItemJspBean extends AbstractReferenceListManageJspBean
         int nId = Integer.parseInt( request.getParameter( PARAMETER_ID_REFERENCEITEM ) );
 
         ReferenceItemHome.remove( nId );
+        logAdminAction( AccessLoggerConstants.EVENT_TYPE_DELETE, "referencelist.removeReferenceItem", Map.of( "id_reference", _idReference, "id_item", nId ) );
         addInfo( INFO_REFERENCEITEM_REMOVED, getLocale( ) );
 
         return redirect( request, VIEW_MANAGE_REFERENCEITEMS, PARAMETER_ID_REFERENCE, _idReference );
@@ -414,6 +420,7 @@ public class ReferenceItemJspBean extends AbstractReferenceListManageJspBean
         }
 
         ReferenceItemHome.update( _referenceitem );
+        logAdminAction( AccessLoggerConstants.EVENT_TYPE_MODIFY, "referencelist.modifyReferenceItem", Map.of( "id_reference", _idReference, "id_item", _referenceitem.getId( ) ) );
         addInfo( INFO_REFERENCEITEM_UPDATED, getLocale( ) );
         return redirect( request, VIEW_MANAGE_REFERENCEITEMS, PARAMETER_ID_REFERENCE, _idReference );
     }
